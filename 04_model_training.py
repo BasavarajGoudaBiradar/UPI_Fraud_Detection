@@ -16,7 +16,7 @@ print("Train shape:", X_train.shape, "| Test shape:", X_test.shape)
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import classification_report, confusion_matrix
 
-model= RandomForestClassifier(n_estimators=100,random_state=42,n_jobs=-1)
+model= RandomForestClassifier(n_estimators=100,random_state=42,n_jobs=-1,class_weight="balanced")
 model.fit(X_train,y_train)
 y_pred=model.predict(X_test)
 print("\nConfusion Matrix:\n",confusion_matrix(y_test,y_pred))
